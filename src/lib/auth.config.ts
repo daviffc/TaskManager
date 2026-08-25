@@ -9,8 +9,9 @@ export const authConfig: NextAuthConfig = {
     authorized({ auth, request }) {
       const isLoggedIn = !!auth?.user;
       const isOnLogin = request.nextUrl.pathname.startsWith("/login");
+      const isOnRegister = request.nextUrl.pathname.startsWith("/register");
 
-      if (isOnLogin) return true;
+      if (isOnLogin || isOnRegister) return true;
 
       return isLoggedIn;
     },
