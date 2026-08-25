@@ -79,6 +79,12 @@ export default function LoginPage() {
             >
             Sign in
             </button>
+            <p className="text-center text-sm text-foreground-secondary">
+            Não tem conta?{" "}
+            <a href="/register" className="text-accent-interactive hover:underline">
+                Criar conta
+                </a>
+            </p>
             <button
             onClick={() => signIn("google", { callbackUrl: "/" })}
             className="rounded-lg border border-border-default bg-transparent px-3 py-2.5 text-foreground transition-colors hover:bg-background"
