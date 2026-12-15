@@ -1,22 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Sun, Moon } from "lucide-react"
 import { useTheme } from "@/lib/useTheme";
+import { useMounted } from "@/lib/useMounted";
 
 export default function LoginPage() {
     const { theme, toggleTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
+    const mounted = useMounted();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const router = useRouter();
-
-    useEffect(() => {
-        setMounted(true);
-    },[]);
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
