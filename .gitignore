@@ -46,3 +46,7 @@ next-env.d.ts
 .claude/
 .windsurf/
 skills-lock.json
+
+# agent instruction files (regenerated locally by next dev)
+AGENTS.md
+CLAUDE.md
